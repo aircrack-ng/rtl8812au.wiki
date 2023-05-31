@@ -14,3 +14,29 @@ config 88XXAU
 ```
 * I replaced line in file rtl8812au/Makefile : export CONFIG_88XXAU = m
 with: export CONFIG_88XXAU = y
+
+
+Script that do it:
+```shell
+#!/bin/bash
+rm -r /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/rtl8812au
+cp -r /usr/local/src/rtl8812au /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/
+cat /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/rtl8812au/Makefile | sed 's/export CONFIG_88XXAU = m/export CONFIG_88XXAU = y/' > /tmp/Makefile
+mv /tmp/Makefile /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/rtl8812au/Makefile
+
+echo 'obj-$(CONFIG_88XXAU)                 += rtl8812au/' >> /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Makefile
+if [ -e /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig.back ] ; then
+    mv /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig.back /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig
+fi
+cp /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig.back
+head -n -1 /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig > /tmp/Kconfig
+cat /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/rtl8812au/Kconfig >> /tmp/Kconfig
+echo endif >> /tmp/Kconfig
+
+mv /tmp/Kconfig /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig
+```
+but you still need to add 	
+```
+        select RTLWIFI
+	select RTLWIFI_USB
+```
