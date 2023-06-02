@@ -35,8 +35,3 @@ echo endif >> /tmp/Kconfig
 mv /tmp/Kconfig /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig
 
 ```
-but you still need to add 	
-```
-        select RTLWIFI
-	select RTLWIFI_USB
-```
