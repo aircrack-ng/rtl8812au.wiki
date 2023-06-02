@@ -17,7 +17,8 @@ with: export CONFIG_88XXAU = y
 
 
 Script that do it:
-```shell#!/bin/bash
+```shell
+#!/bin/bash
 rm -r /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/rtl8812au
 cp -r /usr/local/src/rtl8812au /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/
 cat /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/rtl8812au/Makefile | sed 's/export CONFIG_88XXAU = m/export CONFIG_88XXAU = y/' > /tmp/Makefile
