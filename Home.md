@@ -17,8 +17,7 @@ with: export CONFIG_88XXAU = y
 
 
 Script that do it:
-```shell
-#!/bin/bash
+```shell#!/bin/bash
 rm -r /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/rtl8812au
 cp -r /usr/local/src/rtl8812au /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/
 cat /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/rtl8812au/Makefile | sed 's/export CONFIG_88XXAU = m/export CONFIG_88XXAU = y/' > /tmp/Makefile
@@ -30,10 +29,11 @@ if [ -e /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig.back ] ; the
 fi
 cp /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig.back
 head -n -1 /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig > /tmp/Kconfig
-cat /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/rtl8812au/Kconfig >> /tmp/Kconfig
+cat /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/rtl8812au/Kconfig | sed 's/depends on USB/depends on USB\n\tselect RTLWIFI\n\tselect RTLWIFI_USB/' >> /tmp/Kconfig
 echo endif >> /tmp/Kconfig
 
 mv /tmp/Kconfig /usr/src/linux/drivers/net/wireless/realtek/rtlwifi/Kconfig
+
 ```
 but you still need to add 	
 ```
