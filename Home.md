@@ -1,4 +1,4 @@
-## To add driver to kernel sources
+## To add driver to Linux kernel sources
 
 * I copied  aircrack-ng/rtl8812au to kernel folder: drivers/net/wireless/realtek/rtlwifi/
 * I add line to drivers/net/wireless/realtek/rtlwifi/Makefile:  obj-$(CONFIG_88XXAU)		+= rtl8812au/
